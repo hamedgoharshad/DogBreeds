@@ -19,7 +19,10 @@ class BookmarksViewModelTest {
     private val pug1 = Bookmark("1", "pug")
     private val pug2 = Bookmark("2", "pug")
     private val boxer = Bookmark("3", "boxer")
-    private val viewModel = BookmarksViewModel(SavedStateHandle(), FakeBookmarkRepository(pug1, boxer, pug2))
+    // Lazy, because viewModelScope needs the dispatcher that the rule installs.
+    private val viewModel by lazy {
+        BookmarksViewModel(SavedStateHandle(), FakeBookmarkRepository(pug1, boxer, pug2))
+    }
 
     @Test
     fun `filters by breed and back to all`() = runTest {
