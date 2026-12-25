@@ -4,7 +4,7 @@ import org.gradle.api.Project
 
 /** Adds Compose to an Android application or library module. */
 class AndroidComposePlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         val android = extensions.getByName("android") as CommonExtension<*, *, *, *, *, *>
         android.buildFeatures.compose = true
@@ -18,5 +18,6 @@ class AndroidComposePlugin : Plugin<Project> {
             add("implementation", libs.library("compose-ui-tooling-preview"))
             add("debugImplementation", libs.library("compose-ui-tooling"))
         }
+        Unit
     }
 }
