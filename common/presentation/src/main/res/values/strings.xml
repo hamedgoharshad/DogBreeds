@@ -1,4 +1,10 @@
 <resources>
- <string name="error_msg">Oops! Something got wrong : </string>
-
- </resources>
+    <string name="error_offline">No connection. Check your internet and try again.</string>
+    <string name="error_server">The server could not answer. Try again in a moment.</string>
+    <string name="error_empty">There is nothing here yet.</string>
+    <string name="error_unknown">Something went wrong.</string>
+    <string name="retry">Try again</string>
+    <string name="loading">Loading</string>
+    <string name="back">Back</string>
+    <string name="dog_image">Picture of a %1$s</string>
+</resources>
