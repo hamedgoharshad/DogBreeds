@@ -1,69 +1,24 @@
-import dependencies.Libs
-
 plugins {
-    GradlePluginId.run {
-        id(ANDROID_LIBRARY)
-        id(KOTLIN_ANDROID)
-        id(PARCELIZE)
-        id(KOTLIN_KAPT)
-        id(KOTLIN_Hilt)
-    }
+    alias(libs.plugins.dogbreeds.android.library)
+    alias(libs.plugins.dogbreeds.android.compose)
+    alias(libs.plugins.dogbreeds.hilt)
 }
 
-kapt {
-    correctErrorTypes = true
-    useBuildCache = true
-
-    javacOptions {
-        option("-Xmaxerrs", 2000)
-    }
-}
-
-android {
-    GradleVersionConfig.run {
-        compileSdk = COMPILE_SDK_VERSION
-        buildToolsVersion = BUILD_TOOLS_VERSION
-        defaultConfig {
-            minSdk = MIN_SDK_VERSION
-            targetSdk = TARGET_SDK_VERSION
-            testInstrumentationRunner = TEST_INSTRUMENTATION_RUNNER
-        }
-    }
-
-    compileOptions.sourceCompatibility = JavaVersion.VERSION_1_8
-    compileOptions.targetCompatibility = JavaVersion.VERSION_1_8
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8.toString()
-        freeCompilerArgs =
-            freeCompilerArgs.toMutableList().apply { add("-Xopt-in=kotlin.RequiresOptIn") }
-    }
-    testOptions {
-        unitTests.all {
-            it.jvmArgs = listOf("-XX:MaxPermSize=256m")
-        }
-        unitTests.isIncludeAndroidResources = true
-        unitTests.isReturnDefaultValues = true
-    }
-    buildFeatures {
-        dataBinding = true
-        compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.3.0"
-    }
-}
+android.namespace = "com.hamed.bookmark.presentation"
 
 dependencies {
-    Modules.Common.run {
-        implementation(project(PRESENTATION))
-    }
-    implementation(project(Modules.Feature.Bookmark.DATA))
+    implementation(projects.common.domain)
+    implementation(projects.common.presentation)
+    implementation(projects.feature.bookmark.domain)
+    implementation(libs.compose.material.icons)
+    implementation(libs.hilt.navigation.compose)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.viewmodel.savedstate)
+    implementation(libs.navigation.compose)
 
-    implementation(Libs.DependencyInjection.Hilt.core)
-    kapt(Libs.DependencyInjection.Hilt.compiler)
-    kapt(Libs.AndroidX.Hilt.compiler)
-
-    addUnitTestDependencies()
-    addInstrumentTestDependencies()
+    testImplementation(projects.common.testShared)
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
